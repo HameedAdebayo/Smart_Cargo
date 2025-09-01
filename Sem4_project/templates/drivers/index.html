@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Driver Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"
+    />
+    <style>
+      /* General Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+      }
+
+      /* Header Styling */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #2c7c31;
+        color: white;
+        padding: 10px 20px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .header .logo a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      .header nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 16px;
+      }
+
+      .header nav a:hover {
+        text-decoration: underline;
+      }
+
+      /* Welcome Section */
+      .welcome {
+        text-align: center;
+        margin: 20px 0;
+        font-size: 20px;
+      }
+
+      /* Cards Section */
+      .cards {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 20px;
+      }
+
+      .card {
+        background: #e6f2ff;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h3 {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        font-size: 16px;
+        color: #555;
+      }
+
+      /* Deliveries Table */
+      .deliveries {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .deliveries table {
+        width: 80%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
+
+      .deliveries th,
+      .deliveries td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: center;
+      }
+
+      .deliveries th {
+        background: #2c7c31;
+        color: white;
+      }
+
+      .deliveries td {
+        background: #f9f9f9;
+      }
+
+      .btn {
+        background: #2c7c31;
+        color: white;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background: #13cc20;
+      }
+
+      /* Delivery Details Section */
+      .delivery-details {
+        margin: 20px;
+        padding: 20px;
+        background: #f4f4f4;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: none;
+      }
+
+      .delivery-info p {
+        margin-bottom: 10px;
+      }
+
+      .delivery-info span {
+        font-weight: bold;
+      }
+
+      .action-buttons,
+      .back-button {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+      }
+
+      /* Map Section */
+      #map {
+        width: 100%;
+        height: 400px;
+        margin-top: 20px;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: block;
+        }
+
+        .header nav {
+          display: none;
+          flex-direction: column;
+          gap: 10px;
+          background: #004d99;
+        }
+
+        .header nav.active {
+          display: flex;
+        }
+
+        .cards {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+      .map {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+      #map {
+        width: 80%;
+        border-radius: 10px;
+      }
+    </style>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+    <script>
+           let map;
+      let currentLocation //= [40.7128, -74.006]; // Default current location (New York)
+      let destination // = [40.7306, -73.9352]; // Example destination (Brooklyn)
+      let routeControl;
+      const stepSize = 0.1; // Step size for movement
+
+      // Initialize map
+      function initMap() {
+        map = L.map("map").setView(currentLocation, 14); // Default location for map
+
+        // Set the OpenStreetMap layer
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }).addTo(map);
+
+        // Add markers for current location and destination
+        L.marker(currentLocation).addTo(map).bindPopup("Current Location");
+        L.marker(destination).addTo(map).bindPopup("Destination");
+
+        // Initialize route and display on the map
+        routeControl = L.Routing.control({
+          waypoints: [L.latLng(currentLocation), L.latLng(destination)],
+          routeWhileDragging: true, // Allows the user to drag the route
+          createMarker: function () {
+            return null;
+          }, // Don't display waypoints markers
+        }).addTo(map);
+
+        // Start the update process
+        updateShipmentLocation();
+      }
+
+      // Move the package closer to the destination
+      function moveCloserToDestination() {
+        const [currentLat, currentLng] = currentLocation;
+        const [destLat, destLng] = destination;
+
+        // Calculate the next step coordinates
+        const newLat =
+          currentLat +
+          (stepSize * (destLat - currentLat)) /
+            Math.sqrt(
+              (destLat - currentLat) ** 2 + (destLng - currentLng) ** 2
+            );
+        const newLng =
+          currentLng +
+          (stepSize * (destLng - currentLng)) /
+            Math.sqrt(
+              (destLat - currentLat) ** 2 + (destLng - currentLng) ** 2
+            );
+
+        // Update the current location
+        currentLocation = [newLat, newLng];
+
+        // Update route on the map
+        routeControl.setWaypoints([
+          L.latLng(currentLocation),
+          L.latLng(destination),
+        ]);
+        calculateDistance();
+
+        // Stop updates if the package has reached the destination
+        const distanceToDest = L.latLng(currentLocation).distanceTo(
+          L.latLng(destination)
+        );
+        if (distanceToDest < 10) {
+          clearInterval(updateInterval);
+          alert("Package has arrived at the destination!");
+        }
+      }
+
+      // Fetch shipment location and update every 5 seconds
+      let updateInterval;
+      function updateShipmentLocation() {
+        updateInterval = setInterval(moveCloserToDestination, 5000); // Update every 5 seconds
+      }
+
+      // Calculate the distance between the current location and the destination
+      function calculateDistance() {
+        const latlngA = L.latLng(currentLocation);
+        const latlngB = L.latLng(destination);
+        const distance = latlngA.distanceTo(latlngB); // Distance in meters
+        document.getElementById(
+          "distance"
+        ).innerText = `Distance to destination: ${(distance / 1000).toFixed(
+          2
+        )} km`;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .querySelector(".deliveries")
+          .addEventListener("click", function (event) {
+            if (event.target.classList.contains("start-delivery-btn")) {
+              const row = event.target.closest("tr");
+              const shippingId = row.getAttribute("data-shipping-id");
+              const pickup = row.getAttribute("data-pickup"); // Corrected to fetch pickup from row
+              const delivery = row.getAttribute("data-delivery");
+              const eta = row.getAttribute("data-eta");
+
+              startDelivery(shippingId, pickup, delivery, eta);
+              current_shipping_id = shippingId;
+              // markAsPickedUp(shippingId)
+              // markAsDelivered(shippingId)
+            }
+          });
+      });
+
+      function startDelivery(shippingId, pickup, delivery, eta) {
+        // Switch to the delivery details mode
+        document.querySelector(".main").classList.add("delivery-details-mode");
+        document.querySelector(".deliveries").style.display = "none";
+        const deliveryDetails = document.querySelector(".delivery-details");
+        deliveryDetails.classList.add("active");
+        document.querySelector(".delivery-details").style.display = "block";
+        document.querySelector("#map").style.display = "block";
+
+        // Set the pickup, delivery, and eta details in the UI
+        document.getElementById("pickup-address").innerText = pickup;
+        document.getElementById("delivery-address").innerText = delivery;
+        document.getElementById("eta").innerText = eta;
+
+        // Send a POST request to the backend to accept the delivery
+        fetch(`/start_delivery/${shippingId}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ shipping_id: shippingId }), // Ensure only shipping_id is sent
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.status === "success") {
+              const pickup = data.pickup_coords; // Expecting a tuple like [lat, lng]
+              const delivery = data.drop_coords; // Expecting a tuple like [lat, lng]
+
+              // Extract the latitude and longitude
+              const pickupLat = pickup[0];
+              const pickupLng = pickup[1];
+              const deliveryLat = delivery[0];
+              const deliveryLng = delivery[1];
+
+              // Now you have the coordinates in the correct format for your map
+              currentLocation = { lat: pickupLat, lng: pickupLng };
+              destination = { lat: deliveryLat, lng: deliveryLng };
+              initMap();
+              alert(
+                `Delivery accepted successfully. Shipping ID: ${shippingId}`
+              );
+              current_shipping_id = shippingId;
+            } else {
+              console.log("Error accepting delivery:", data.message);
+            }
+          })
+          .catch((error) => {
+            console.log("Error:", error);
+          });
+      }
+
+      function markAsPickedUp() {
+        fetch(`/pickup/${current_shipping_id}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ shipping_id: current_shipping_id }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.status === "success") {
+              alert("Marked as picked up");
+            } else {
+              alert("Error:", data.message);
+            }
+          })
+          .catch((error) => console.log("Error:", error));
+      }
+
+      function markAsDelivered() {
+        fetch(`/delivered/${current_shipping_id}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ sshipping_id: current_shipping_id }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.status === "success") {
+              alert("Delivery completed");
+            } else {
+              alert("Error:", data.message);
+            }
+          })
+          .catch((error) => console.log("Error:", error));
+      }
+
+      function goBack() {
+        window.location.reload();
+        document.querySelector(".delivery-details").classList.remove("active");
+        document
+          .querySelector(".main")
+          .classList.remove("delivery-details-mode");
+        document.querySelector(".deliveries").style.display = "block";
+      }
+
+      function toggleMenu() {
+        document.querySelector(".header").classList.toggle("active");
+      }
+    </script>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="logo">
+        <a href="{{ url_for('driver_dashboard') }}">Smart Cargo Delivery Hub</a>
+      </h1>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <nav>
+        <a href="{{ url_for('driver_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('driver_profile') }}">Profile</a>
+        <a href="{{ url_for('driver_logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <div class="welcome">
+        <!-- Display driver first name and last name -->
+        Welcome, {{ driver_info.first_name }} {{ driver_info.last_name }}!
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <!-- Display deliveries completed -->
+          <h3>{{ driver_info.stats.deliveries_completed }}</h3>
+          <p>Assigned Deliveries</p>
+        </div>
+        <div class="card">
+          <!-- Display completed deliveries -->
+          <h3>{{ driver_info.stats.deliveries_completed }}</h3>
+          <p>Completed Deliveries</p>
+        </div>
+        <div class="card">
+          <!-- Display average rating -->
+          <h3>{{ driver_info.stats.average_rating }}</h3>
+          <p>Average Rating</p>
+        </div>
+      </div>
+
+      <h2 class="AD">Available Deliveries</h2>
+      <section class="deliveries">
+        <table>
+          <thead>
+            <tr>
+              <th>Pickup Address</th>
+              <th>Delivery Address</th>
+              <th>ETA</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for delivery in shipping_data %}
+            <tr data-shipping-id="{{ delivery.shipping_id }}">
+              <td>{{ delivery.pickup_location }}</td>
+              <td>{{ delivery.drop_location }}</td>
+              <td>{{ delivery.estimated_time }}</td>
+              <td>{{ delivery.status }}</td>
+              <td>
+                <button id="pending"
+                  class="btn"
+                  onclick="startDelivery('{{ delivery.shipping_id }}', '{{ delivery.pickup_location }}', '{{ delivery.drop_location }}', '{{ delivery.estimated_time }}')"
+                >
+                  Start Delivery
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="delivery-details">
+        <div class="delivery-info">
+          <h3>Delivery Details</h3>
+          <p><span>Pickup Address: </span><span id="pickup-address"></span></p>
+          <p>
+            <span>Delivery Address: </span><span id="delivery-address"></span>
+          </p>
+          <p><span>ETA: </span><span id="eta"></span></p>
+        </div>
+        <!-- Hidden field to store the shipping_id -->
+        <input type="hidden" id="current-shipping-id" />
+        <div class="action-buttons">
+          <button class="btn" onclick="markAsPickedUp()">
+            Mark as Picked Up
+          </button>
+          <button class="btn" onclick="markAsDelivered()">
+            Mark as Delivered
+          </button>
+        </div>
+        <div class="back-button">
+          <button class="btn" onclick="goBack()">Back to Deliveries</button>
+        </div>
+      </section>
+      <section class="map">
+        <div id="map"></div>
+      </section>
+    </main>
+  </body>
+</html>

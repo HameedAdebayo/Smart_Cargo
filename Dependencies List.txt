@@ -1,0 +1,13 @@
+Dependencies List
+
+1) Plotly
+2) geopy
+3) TensorFlow
+4) Python
+5) Flask
+6) flask_cors
+7) math
+8) sklearn
+9) pandas
+10) numpy
+11) pickle

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Driver Profile</title>
+    <style>
+      /* Global Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        /* padding: 20px; */
+        background-color: #f0f4f8;
+        color: #333;
+      }
+
+      /* Container Styles */
+      .container {
+        max-width: 700px;
+        margin: 20px auto;
+        background-color: #ffffff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Header */
+      h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #2c7c31;
+      }
+
+      /* Profile Card Styles */
+      .profile-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      /* Profile Image */
+      .profile-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        overflow: hidden;
+        position: relative;
+        border: 3px solid #2c7c31;
+      }
+
+      .profile-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Profile Information */
+      .profile-info {
+        flex-grow: 1;
+      }
+
+      .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding: 10px 15px;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .info-item span {
+        font-size: 16px;
+        color: #333;
+      }
+
+      .info-item strong {
+        color: #2c7c31;
+      }
+
+      button.edit-btn {
+        background-color: #28a745;
+        color: #fff;
+        font-size: 14px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      button#edit-image-btn {
+        position: absolute; /* Make the button position absolute */
+        bottom: 5px; /* Adjust the position */
+        right: 5px; /* Adjust the position */
+        background-color: #28a745;
+        color: #fff;
+        font-size: 14px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+      }
+
+      button.edit-btn:hover {
+        background-color: #218838;
+      }
+
+      /* Hidden Input */
+      input[type="file"] {
+        display: none;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #2c7c31;
+        color: white;
+        padding: 10px 20px;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header h1.logo {
+        font-size: 24px;
+        margin: 0;
+      }
+
+      .header .logo a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .header nav {
+        display: flex;
+        align-items: center;
+      }
+
+      .header nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 16px;
+        transition: color 0.3s;
+      }
+
+      .header nav a:hover {
+        color: #ffd700; /* Golden hover effect */
+      }
+
+      .header nav a.active {
+        color: #ffd700; /* Highlight active page */
+        font-weight: bold;
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: white;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+        .header nav {
+          display: none;
+          flex-direction: column;
+          background-color: #004d99;
+          position: absolute;
+          top: 60px;
+          right: 0;
+          width: 100%;
+          padding: 10px 0;
+        }
+
+        .header nav.active {
+          display: flex;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .header nav a {
+          margin: 10px 0;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="logo">
+        <a href="{{ url_for('driver_dashboard') }}">Smart Cargo Delivery Hub</a>
+      </h1>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <nav>
+        <a href="{{ url_for('driver_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('driver_profile') }}">Profile</a>
+        <a href="{{ url_for('driver_logout') }}">Logout</a>
+      </nav>
+    </header>
+    <div class="container">
+      <h1>Driver Profile</h1>
+
+      <div class="profile-card">
+        <div class="profile-image">
+          <img
+            id="profile-img"
+            src="https://img.freepik.com/premium-vector/african-man-his-50s-driving-bus_1238364-71570.jpg?ga=GA1.1.499034816.1735037243&semt=ais_hybrid"
+            alt="Driver Image"
+          />
+          <button class="edit-btn" id="edit-image-btn">✏️</button>
+          <input type="file" id="image-input" accept="image/*" />
+        </div>
+
+        <div class="profile-info" id="profile-info">
+          <div class="info-item">
+            <span><strong>User Name:</strong> {{ driver.user_name }}</span>
+          </div>
+          <div class="info-item">
+            <span><strong>Email:</strong> {{ driver.email }}</span>
+          </div>
+          <div class="info-item">
+            <span><strong>Phone:</strong> {{ driver.phone }}</span>
+          </div>
+          <div class="info-item">
+            <span><strong>Status:</strong> {{ driver.status }}</span>
+          </div>
+          <div class="info-item">
+            <span><strong>vehicle_id:</strong> {{ driver.vehicle_id }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

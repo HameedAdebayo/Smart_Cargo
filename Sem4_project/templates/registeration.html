@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Page</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f5f5f5;
+      }
+
+      .container {
+        display: flex;
+        width: 50%;
+        height: auto;
+        background: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      .registration-form {
+        width: 100%;
+      }
+
+      .registration-form form {
+        display: flex;
+        flex-direction: column;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .input-group {
+        width: 100%;
+        position: relative;
+        margin-bottom: 15px;
+      }
+
+      .input-group input {
+        width: 90%;
+        padding: 10px;
+        padding-left: 10px;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+
+      .options {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .register-btn {
+        background-color: #28a745;
+        color: #fff;
+      }
+
+      .driver-fields,
+      .admin-fields {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="registration-form">
+        <form id="registrationForm">
+          <h2>Register</h2>
+          <div class="input-group">
+            <input type="text" id="firstName" placeholder="First Name" required />
+          </div>
+          <div class="input-group">
+            <input type="text" id="lastName" placeholder="Last Name" required />
+          </div>
+          <div class="input-group">
+            <input type="text" id="username" placeholder="Username" required />
+          </div>
+          <div class="input-group">
+            <input type="email" id="email" placeholder="Email" required />
+          </div>
+          <div class="input-group">
+            <input type="text" id="phone" placeholder="Phone Number" required />
+          </div>
+          <div class="input-group">
+            <input type="password" id="password" placeholder="Password" required />
+          </div>
+          <div class="options">
+            <label>
+              <input type="radio" name="role" value="user" checked /> User
+            </label>
+            <label>
+              <input type="radio" name="role" value="driver" /> Driver
+            </label>
+            <label>
+              <input type="radio" name="role" value="admin" /> Admin
+            </label>
+          </div>
+
+          <!-- Driver-Specific Fields -->
+          <div class="driver-fields" id="driverFields">
+            <div class="input-group">
+              <input type="text" id="vehicleId" placeholder="Vehicle ID" />
+            </div>
+            <div class="input-group">
+              <input type="text" id="vehiclePlates" placeholder="Vehicle Plates" />
+            </div>
+            <div class="input-group">
+              <input type="text" id="vehicleModel" placeholder="Vehicle Name/Model" />
+            </div>
+          </div>
+
+          <!-- Admin-Specific Fields -->
+          <div class="admin-fields" id="adminFields">
+            <div class="input-group">
+              <input type="text" id="adminCode" placeholder="Admin Code" required />
+            </div>
+          </div>
+
+          <p class="register">
+            <a href="{{ url_for('login') }}">Already have an account? Login now</a>
+          </p>
+          <button type="submit" class="btn register-btn">Register</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const roleInputs = document.getElementsByName("role");
+      const driverFields = document.getElementById("driverFields");
+      const adminFields = document.getElementById("adminFields");
+      const registrationForm = document.getElementById("registrationForm");
+
+      // Toggle visibility of fields based on role selection
+      roleInputs.forEach((input) =>
+        input.addEventListener("change", () => {
+          driverFields.style.display = input.value === "driver" ? "block" : "none";
+          adminFields.style.display = input.value === "admin" ? "block" : "none";
+        })
+      );
+
+      // Handle form submission
+      registrationForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        // Collect user data
+        const firstName = document.getElementById("firstName").value;
+        const lastName = document.getElementById("lastName").value;
+        const username = document.getElementById("username").value;
+        const email = document.getElementById("email").value;
+        const phone = document.getElementById("phone").value;
+        const password = document.getElementById("password").value;
+        const role = Array.from(roleInputs).find((input) => input.checked).value;
+
+        const payload = {
+          first_name: firstName,
+          last_name: lastName,
+          user_name: username,
+          email,
+          phone,
+          password,
+          role,
+        };
+
+        // Add role-specific data
+        if (role === "driver") {
+          payload.vehicle_id = document.getElementById("vehicleId").value;
+          payload.vehicle_plates = document.getElementById("vehiclePlates").value;
+          payload.vehicle_model = document.getElementById("vehicleModel").value;
+        } else if (role === "admin") {
+          payload.admin_code = document.getElementById("adminCode").value;
+        }
+
+        const endpointUrl = `http://localhost:5000/register_${role}`;
+
+        try {
+          const response = await fetch(endpointUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            alert("Registration successful!");
+            window.location.href = result.redirect_url || "/home"; // Fallback redirect
+          } else {
+            alert(result.message || "Registration failed.");
+          }
+        } catch (error) {
+          console.error("Error connecting to server:", error);
+          alert("An error occurred. Please try again.");
+        }
+      });
+    </script>
+  </body>
+</html>

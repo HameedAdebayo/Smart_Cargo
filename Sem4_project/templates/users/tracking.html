@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Shipment Tracking</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        background-color: #f4f4f4;
+        scroll-behavior: smooth;
+        scrollbar-width: 0px;
+      }
+
+      header {
+        background-color: #2c7c31;
+        color: white;
+        padding: 20px 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+      }
+
+      header h1 {
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      nav {
+        display: flex;
+        gap: 20px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+      }
+
+      .bread {
+        background-color: #f4f4f4;
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+
+      .bread a {
+        text-decoration: none;
+        color: #3a9a3a;
+      }
+
+      .hero {
+        background-image: url("{{ url_for('static', filename='images/img2.jpeg') }}");
+        background-size: cover;
+        background-position: center;
+        height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding: 0 20px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: 2.5em;
+        text-align: left;
+      }
+
+      .hero p {
+        margin: 10px 0 20px;
+        text-align: left;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px auto;
+      }
+
+      .buttons button {
+        background-color: #3a9a3a;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .buttons .different {
+        background-color: #ccc;
+      }
+
+      .buttons button:hover {
+        background-color: #2e7a2e;
+      }
+
+      .tracking {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .tracking input {
+        padding: 10px;
+        width: 300px;
+        margin-right: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      .tracking button {
+        background-color: #3a9a3a;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .tracking button:hover {
+        background-color: #2e7a2e;
+      }
+
+      .map {
+        width: 100%;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+        height: 550px;
+      }
+
+      #map {
+        height: 500px;
+        width: 80%;
+        border-radius: 10px;
+      }
+
+      #distance {
+        margin-top: 20px;
+        font-size: 18px;
+      }
+
+      footer {
+        background-color: #3a9a3a;
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      footer div {
+        margin: 10px;
+      }
+
+      footer input {
+        padding: 10px;
+        width: 250px;
+        border: none;
+        border-radius: 5px;
+        margin-right: 10px;
+      }
+
+      footer button {
+        background-color: white;
+        color: #3a9a3a;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      footer button:hover {
+        background-color: #f4f4f4;
+      }
+
+      @media screen and (max-width: 768px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        nav {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          background-color: #3a9a3a;
+        }
+
+        nav a {
+          padding: 10px;
+          border-bottom: 1px solid white;
+        }
+
+        .nav-toggle {
+          display: block;
+          background: none;
+          border: none;
+          color: white;
+          font-size: 1.2em;
+          cursor: pointer;
+          margin-left: auto;
+        }
+
+        .nav-toggle.active + nav {
+          display: flex;
+        }
+
+        .hero h1,
+        .hero p {
+          text-align: center;
+        }
+
+        .buttons {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .tracking input {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+      }
+      footer {
+        background-color: #3a9a3a;
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      footer div {
+        margin: 10px;
+      }
+      footer input {
+        padding: 10px;
+        width: 250px;
+        border: none;
+        border-radius: 5px;
+        margin-right: 10px;
+      }
+      footer button {
+        background-color: white;
+        color: #3a9a3a;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      footer button:hover {
+        background-color: #f4f4f4;
+      }
+      #tracking-details {
+        text-align: center;
+      }
+      h1 a{
+        color: white;
+        text-decoration: none;
+        font-size: 27px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1><a href="{{ url_for('user_page') }}">Smart Cargo</a></h1>
+      <nav>
+        <a href="{{ url_for('ship') }}">Shipping</a>
+        <a href="{{ url_for('track') }}">Tracking</a>
+        <a href="{{ url_for('service') }}">Services</a>
+        <a href="{{ url_for('user_logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <div class="bread">Home &gt; <a href="#">Tracking</a></div>
+
+    <section class="hero">
+      <h1>Tracking Starts Here</h1>
+      <p>
+        Track your Smart Cargo shipments with one of the convenient tools below.
+      </p>
+    </section>
+
+    <div class="buttons">
+      <button>Track by Number</button>
+      <button class="different">Track by Reference</button>
+      <button class="different">Track by TCN</button>
+      <button class="different">Obtain Proof of Delivery</button>
+    </div>
+
+    <section class="tracking">
+      <h2>Track Your Shipment Anywhere in the World</h2>
+      <form class="tracking-form" onsubmit="trackPackage(event)">
+        <div class="tracking-input">
+          <input
+            type="text"
+            id="tracking-id"
+            placeholder="Tracking ID"
+            required
+          />
+          <button type="submit">Track</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="tracking-details"></div>
+
+    <section class="map">
+      <div id="map"></div>
+      <!-- <div id="distance"></div> -->
+    </section>
+
+    <footer>
+      <div>
+        <h3>Smart Cargo</h3>
+        <p><a href="#" style="color: white">About Smart Cargo</a></p>
+        <p><a href="#" style="color: white">Customer Service</a></p>
+        <p><a href="#" style="color: white">Get a Quote</a></p>
+        <p><a href="#" style="color: white">Developer Portal</a></p>
+      </div>
+      <div>
+        <h3>Get in Touch with Us Today</h3>
+        <input type="email" placeholder="e.g. smartcargo@gmail.com" />
+        <button>Submit</button>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+    <script>
+      let map;
+      let currentLocation; //= [40.7128, -74.006]; // Default current location (New York)
+      let destination; // = [40.7306, -73.9352]; // Example destination (Brooklyn)
+      let routeControl;
+      const stepSize = 0.01; // Step size for movement
+
+      // Initialize map
+      function initMap() {
+        map = L.map("map").setView(currentLocation, 14); // Default location for map
+
+        // Set the OpenStreetMap layer
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }).addTo(map);
+
+        // Add markers for current location and destination
+        L.marker(currentLocation).addTo(map).bindPopup("Current Location");
+        L.marker(destination).addTo(map).bindPopup("Destination");
+
+        // Initialize route and display on the map
+        routeControl = L.Routing.control({
+          waypoints: [L.latLng(currentLocation), L.latLng(destination)],
+          routeWhileDragging: true, // Allows the user to drag the route
+          createMarker: function () {
+            return null;
+          }, // Don't display waypoints markers
+        }).addTo(map);
+
+        // Start the update process
+        updateShipmentLocation();
+      }
+
+      // Move the package closer to the destination
+      function moveCloserToDestination() {
+        const [currentLat, currentLng] = currentLocation;
+        const [destLat, destLng] = destination;
+
+        // Calculate the next step coordinates
+        const newLat =
+          currentLat +
+          (stepSize * (destLat - currentLat)) /
+            Math.sqrt(
+              (destLat - currentLat) ** 2 + (destLng - currentLng) ** 2
+            );
+        const newLng =
+          currentLng +
+          (stepSize * (destLng - currentLng)) /
+            Math.sqrt(
+              (destLat - currentLat) ** 2 + (destLng - currentLng) ** 2
+            );
+
+        // Update the current location
+        currentLocation = [newLat, newLng];
+
+        // Update route on the map
+        routeControl.setWaypoints([
+          L.latLng(currentLocation),
+          L.latLng(destination),
+        ]);
+        calculateDistance();
+
+        // Stop updates if the package has reached the destination
+        const distanceToDest = L.latLng(currentLocation).distanceTo(
+          L.latLng(destination)
+        );
+        if (distanceToDest < 10) {
+          clearInterval(updateInterval);
+          alert("Package has arrived at the destination!");
+        }
+      }
+
+      // Fetch shipment location and update every 5 seconds
+      let updateInterval;
+      function updateShipmentLocation() {
+        updateInterval = setInterval(moveCloserToDestination, 5000); // Update every 5 seconds
+      }
+
+      // Calculate the distance between the current location and the destination
+      function calculateDistance() {
+        const latlngA = L.latLng(currentLocation);
+        const latlngB = L.latLng(destination);
+        const distance = latlngA.distanceTo(latlngB); // Distance in meters
+        document.getElementById(
+          "distance"
+        ).innerText = `Distance to destination: ${(distance / 1000).toFixed(
+          2
+        )} km`;
+      }
+
+      // Track a package by its tracking ID
+      async function trackPackage(event) {
+        event.preventDefault();
+        const trackingId = document.getElementById("tracking-id").value;
+
+        if (trackingId) {
+          const response = await fetch("http://localhost:5000/tracking", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              trackingId,
+            }),
+          });
+
+          const result = await response.json();
+
+          currentLocation = result.current_coords;
+          destination = result.drop_coords;
+
+          document.getElementById(
+            "tracking-details"
+          ).innerHTML = `Tracking details for ${trackingId}...`;
+
+          setTimeout(function () {
+            document.getElementById(
+              "tracking-details"
+            ).innerHTML = `Shipment ${trackingId} is on the way.`;
+          }, 1000);
+        }
+
+        // Show the map once the track button is clicked
+        document.querySelector(".map").style.display = "flex";
+        initMap(); // Initialize the map
+      }
+    </script>
+  </body>
+</html>

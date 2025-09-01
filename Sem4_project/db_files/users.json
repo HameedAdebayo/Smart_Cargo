@@ -1,0 +1,105 @@
+[
+    {
+        "user_id": "c1877178-cb3b-11ef-895d-ccd9ac1c0538",
+        "first_name": "Ben",
+        "last_name": "Eki",
+        "user_name": "BenE",
+        "email": "Bene@gmail.com",
+        "phone": "08028834967",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 09:04:58 2025",
+        "shipments_id": [
+            "42a3286e-4ae3-4c64-b6b6-9f6968dc82d5",
+            "a6151085-858d-4118-8a37-2ff25154a3ba",
+            "b7472062-3081-4c2d-a93f-1b41507f9e36"
+        ]
+    },
+    {
+        "user_id": "de016888-cb59-11ef-aabd-ccd9ac1c0538",
+        "first_name": "Tony",
+        "last_name": "Jonh",
+        "user_name": "TonyJ",
+        "email": "TonyJ@gmail.com",
+        "phone": "08028834967",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 12:40:30 2025",
+        "shipments_id": [
+            "8e7be265-7d86-434e-85d2-edc86a02af55",
+            "0514384f-c42d-4618-9e0a-64515835ec7c",
+            "73cb9786-194d-4180-a8d2-9fab897ea1c5",
+            "a837aa14-4bf9-42bb-a651-5896ac0088b8",
+            "c068e99d-b20d-4a34-b10a-2a51cbdd8902",
+            "f18cdc5e-c950-4057-a327-3b84bbf7c96b",
+            "fedee55a-dbf9-4b70-a942-62199b8cd5be",
+            "967a9f4b-c817-44ce-9098-b6e9631a4369"
+        ]
+    },
+    {
+        "user_id": "de041752-cb59-11ef-9a82-ccd9ac1c0538",
+        "first_name": "Hameed",
+        "last_name": "Adebayo",
+        "user_name": "HamA",
+        "email": "Hamster@gmail.com",
+        "phone": "08028834967",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 12:40:30 2025",
+        "shipments_id": []
+    },
+    {
+        "user_id": "6465a485-cb89-11ef-aaad-ccd9ac1c0538",
+        "first_name": "Hannah",
+        "last_name": "igwe",
+        "user_name": "HannaH",
+        "email": "hannahigwe@gmail.com",
+        "phone": "09133881829",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 18:20:42 2025",
+        "shipments_id": []
+    },
+    {
+        "user_id": "87ef1344-cbac-11ef-9357-ccd9ac1c0538",
+        "first_name": "Harrison",
+        "last_name": "wells",
+        "user_name": "H.R",
+        "email": "chidubemigwe449@gmail.com",
+        "phone": "+123 456 8990",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 22:32:14 2025",
+        "shipments_id": []
+    },
+    {
+        "user_id": "13e42143-cbad-11ef-b700-ccd9ac1c0538",
+        "first_name": "caitlin",
+        "last_name": "snow",
+        "user_name": "killerfrost",
+        "email": "tonyaidev001@gmail.com",
+        "phone": "+123 456 8990",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 22:36:09 2025",
+        "shipments_id": []
+    },
+    {
+        "user_id": "6e7ffdc6-cbad-11ef-8a6b-ccd9ac1c0538",
+        "first_name": "iris",
+        "last_name": "west",
+        "user_name": "flash",
+        "email": "tonyaidev001@gmail.com",
+        "phone": "+123 456 8990",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 22:38:41 2025",
+        "shipments_id": []
+    },
+    {
+        "user_id": "3988b665-ce01-11ef-91ad-ccd9ac1c0538",
+        "first_name": "Gabriel",
+        "last_name": "Jesus",
+        "user_name": "Gabby",
+        "email": "Gabby@gmail.com",
+        "phone": "+234 802 883 4967",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Wed Jan  8 21:43:32 2025",
+        "shipments_id": [
+            "421f1e1a-d912-445b-bbdb-9de79beb90d7"
+        ]
+    }
+]

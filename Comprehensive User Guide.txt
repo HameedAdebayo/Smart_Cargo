@@ -1,0 +1,54 @@
+Comprehensive User Guide for Logistics Management System
+
+Welcome to the Logistics Management System! This guide will provide you with an overview of the application and help you navigate through its various features efficiently.
+
+1. Login Page
+
+The login page is the entry point to the Logistics Management System. Follow these steps to log in:
+
+Enter your registered user name.
+
+Input your password.
+
+Click the "Login" button.
+
+If you forget your password, click on the "Forgot Password" link to reset it.
+
+2. Home Page
+
+Once logged in, you will be directed to the Home Page. Here, you will find:
+
+A dashboard overview of your recent activities.
+
+Notifications about updates or important information.
+
+Quick links to frequently used sections like Shipping and Tracking.
+
+3. Shipping Page
+
+The Shipping Page allows you to manage shipments efficiently. Here’s what you can do:
+
+Create new shipments by entering the sender and receiver details.
+
+Generate shipping ID's.
+
+4. Tracking Page
+
+On the Tracking Page, you can monitor the progress of your shipments. Features include:
+
+Enter a tracking number to get the latest status of a shipment.
+
+
+5. Services Page
+
+The Services Page provides information about the various logistics services offered. You can:
+
+Browse through different service options.
+
+6. Logout
+
+To log out of the application:
+
+Click on your profile icon or the "Logout" button located at the top right corner of the screen.
+
+This will securely end your session and return you to the Login Page.

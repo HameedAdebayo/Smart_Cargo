@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/orderStyle.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script defer src="{{ url_for('static', filename='js/order.js') }}"></script>
+</head>
+<body>
+    <div class="sidebar">
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin_page') }}"
+          ><div class="lay"><i class="bi bi-house-fill"></i></div
+        ></a>
+        <a href="{{ url_for('admin_view_users') }}"
+          ><div class="lay"><i class="bi bi-person-fill"></i></div
+        ></a>
+        <a href="{{ url_for('admin_view_notifications') }}"
+          ><div <i class="bi bi-file-earmark-medical-fill"></i></div
+        ></a>
+        <a href="{{ url_for('admin_view_settings') }}"
+          ><div class="lay"><i class="bi bi-car-front-fill"></i></div>
+        </a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        <a href="userSelect.html" style="color: white;">
+            <div class="bi bi-arrow-left-circle-fill" id="back"></div>
+        </a>
+        <header class="header">
+            <h1 class="order-id">Order ID: 339483743</h1>
+            <span class="status pending">Pending Payment</span>
+            <span class="status unfulfilled">Unfulfilled</span>
+        </header>
+        <div class="time">
+            <time class="order-date">Jan 12, 2024 at 7:32pm</time>  
+        </div>
+
+        <div class="contain">
+            <section class="order-details">
+                <div class="order-item">
+                    <div class="order-item-overlay"></div>
+                    <header style="margin-left: 17px; padding-bottom: 10px; font-size: large; font-weight: bold; padding-top: 13px;"><p>Order Item</p></header>
+                    <div class="item-header">
+                        <div class="mac">
+                            <div class="item-image">
+                                <img src="mac.jpeg" alt="">
+                            </div>
+                            <div class="item-info">
+                                <p>Laptop</p>
+                                <p style="font-weight: bold; font-size: 13px;" class="item-title">Macbook Air</p>
+                                <span style="font-weight: lighter;" class="item-color">Medium: Black<i class="bi bi-square-fill" id="ti"></i></span>
+                            </div>
+                        </div>
+                        <div class="left">
+                            <div class="item-quantity">3 x $500.00 = </div>
+                            <div class="item-total">$1,500.00</div>
+                           <i class="bi bi-trash3-fill"></i>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <p>Efforlessly manage your orders with our order list</p>
+                        <button class="action-button fulfill" id="fill">Fulfill Item</button>
+                        <button class="action-button shipping-label" id="label">Create Shipping Label</button>
+                    </div>
+                </div>
+                
+                <div class="order-summary">
+                    <div class="order-summary-overlay"></div>
+                    <h2>Order Summary</h2>
+                    <ul class="summary-list">
+                        <li><span>Subtotal:</span> <div class="first"><span>1 item</span> <span>$1,500</span></div></li>
+                        <li><span>Discount:</span> <div class="second"><span>New Customer</span> <span>-$1.00</span></div></li>
+                        <li><span>Shipping:</span> <div class="third"> <span>Free Shiping</span><span>Free</span></div></li>
+                        <li><strong>Total:</strong> <strong>$1,499</strong></li>
+                    </ul>
+                    <div class="test">
+                        <div class="payment-status">Paid by customer</div>
+                        <div class="payment-status">Payment due when invoice is sent</div>
+                    </div>
+                    <div class="summary-actions">
+                        <p>Review your order on the Order Summary Page</p>
+                        <button class="action-button send-invoice" id="fill2">Send Invoice</button>
+                        <button class="action-button collect-payment" id="label2">Collect Payment</button>
+                    </div>
+                </div>
+            </section>
+    
+            <section class="customer-details">
+                <div class="customer-details-overlay"></div>
+                <div class="customer">
+                    <div class="tin">
+                        <p style="font-weight: 600; color: white;">Customers</p>
+                        <p class="bi bi-caret-down"></p>
+                    </div>
+                    <p class="bi bi-bag-fill">  Alex Ekubo</p>
+                    <p class="bi bi-person-fill">  1 order</p>
+                    <p>Customer is tax-exempt</p>
+                </div>
+                <div class="contact">
+                    <div class="tin">
+                        <p style="font-weight: 600; color: white;">Contact Information</p>
+                        <p class="bi bi-pencil-fill"></p>
+                    </div>
+                    <p class="bi bi-envelope-fill">alexekubo@gmail.com</p>
+                    <p>No phone number</p>
+                </div>
+                <div class="ship">
+                    <div class="tin">
+                        <p style="font-weight: 600; color: white;">Shipping address</p>
+                        <p class="bi bi-pencil-fill"></p>
+                    </div>
+                    <p class="bi bi-person-fill">Alex Ekubo</p>
+                    <P>1226 University drive</P>
+                    <P>Menito park CA 94025</P>
+                    <P>United States</P>
+                    <P>+183749375844</P>
+                </div>
+                <div class="bill">
+                    <div class="tin">
+                        <p style="font-weight: 600; color: white;">Billing Address</p>
+                        <p class="bi bi-caret-down"></p>
+                    </div>
+                    <p>Same as the shipping address</p>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

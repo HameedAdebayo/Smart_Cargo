@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Cargo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #2c7c31;
+      color: white;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    header h1 a {
+      color: white;
+      font-size: 24px;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #2c7c31;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .mobile-nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      .mobile-nav {
+        display: none;
+      }
+
+      .mobile-nav.active {
+        display: flex;
+      }
+
+      .services {
+        flex-direction: column;
+      }
+
+      .services div {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+    }
+
+    .hero {
+      background-image: url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+      background-size: cover;
+      background-position: center;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero input {
+      width: 300px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .hero button {
+      padding: 10px 20px;
+      background-color: #2c7c31;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .services {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 10%;
+    }
+
+    .services div {
+      background-color: #f5f5f5;
+      padding: 20px;
+      text-align: center;
+      border-radius: 5px;
+      flex: 1;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .services img {
+      max-width: 100px;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      background-color: #f5f5f5;
+      padding: 40px 10%;
+    }
+
+    .features h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .features .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .features .grid div {
+      background-color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .features .grid div img {
+      max-width: 200px;
+      margin-bottom: 20px;
+    }
+
+    .footer {
+      background-color: #2c7c31;
+      color: white;
+      padding: 40px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer div {
+      margin: 10px 0;
+    }
+
+    .footer input {
+      width: 300px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .footer button {
+      padding: 10px 20px;
+      background-color: white;
+      color: #2c7c31;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Error Message Styling */
+    #error-message {
+      color: red;
+      margin-top: 1rem;
+    }
+
+    /* Tracking Results Styling */
+    #tracking-results {
+      margin-top: 2rem;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 5px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1><a href="{{ url_for('user_page') }}">Smart Cargo</a></h1>
+    <nav>
+      <a href="{{ url_for('ship') }}">Shipping</a>
+      <a href="{{ url_for('track') }}">Tracking</a>
+      <a href="{{ url_for('service') }}">Services</a>
+      <a href="{{ url_for('user_logout') }}">Logout</a>
+    </nav>
+    <div class="menu-icon">☰</div>
+    <div class="mobile-nav">
+      <a href="{{ url_for('ship') }}">Shipping</a>
+      <a href="{{ url_for('track') }}">Tracking</a>
+      <a href="{{ url_for('service') }}">Services</a>
+      <a href="{{ url_for('user_logout') }}">Logout</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Track your shipment</h2>
+    <p>Enter your tracking ID below</p>
+    <form class="tracking-form" onsubmit="trackPackage(event)">
+      <div class="tracking-input">
+        <input type="text" id="tracking-id" placeholder="Tracking ID" required />
+        <button type="submit"> <a href="{{ url_for('track') }}"></a>Track</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="tracking-details"></div>
+  <p id="error-message"></p>
+  <div id="tracking-results"></div>
+  </section>
+
+  <section class="services">
+    <div>
+      <img src="https://th.bing.com/th/id/R.b4d82b5388073abeb6adb184a0b5b975?rik=NSazyuMNTYrFAw&pid=ImgRaw&r=0"
+        alt="Ship Now" />
+      <h3>Ship Now</h3>
+    </div>
+    <div>
+      <img src="https://th.bing.com/th/id/R.fdb537bdc1455b611754584ad2a63d6c?rik=WPiDb8shHG9yVA&pid=ImgRaw&r=0"
+        alt="Track Shipment" />
+      <h3>Track Shipment</h3>
+    </div>
+    <div>
+      <img src="https://th.bing.com/th/id/OIP.KkYz_VzXRvbX2doR0-jf4wHaHa?rs=1&pid=ImgDetMain" alt="Redirect Package" />
+      <h3>Redirect Package</h3>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Why Ship with Us</h2>
+    <div class="grid">
+      <div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/128/1611/1611261.png"
+          alt="Feature Image" />
+        <h3>Cost Efficiency</h3>
+        <p>By leveraging advanced algorithms and data analytics, our logistics management system identifies the most
+          efficient routes and optimizes resource allocation. This results in reduced fuel consumption, minimized
+          transportation costs, and lower overhead, ultimately leading to significant savings for businesses.</p>
+      </div>
+      <div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/128/9402/9402166.png"
+          alt="Feature Image" />
+        <h3>Reliable Delivery</h3>
+        <p>Timely deliveries are critical in logistics, and our system ensures reliability through optimized scheduling
+          and robust planning tools. By minimizing delays and streamlining processes, we help businesses meet their
+          delivery commitments consistently, fostering customer loyalty.</p>
+      </div>
+      <div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/128/3534/3534066.png"
+          alt="Feature Image" />
+        <h3>Comprehensive Reporting</h3>
+        <p>With detailed analytics and reporting features, our system provides insights into every aspect of the
+          shipping process. Businesses can analyze performance metrics, identify areas for improvement, and make
+          data-driven decisions to enhance operational efficiency and customer satisfaction.</p>
+      </div>
+      <div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/128/16919/16919191.png"
+          alt="Feature Image" />
+        <h3>Real-Time Tracking</h3>
+        <p>Our system provides up-to-the-minute tracking information, allowing customers and businesses to monitor
+          shipments throughout the entire journey. This transparency builds trust and enhances the customer experience
+          by keeping them informed of the exact location and status of their goods.</p>
+      </div>
+      <div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/128/9850/9850815.png"
+          alt="Feature Image" />
+        <h3>Scalability</h3>
+        <p> As businesses grow, so do their logistics needs. Our system is designed to scale seamlessly, handling
+          increased shipment volumes without compromising performance. Whether you're a small business or a large
+          enterprise, our system grows with you, ensuring continuous support for your expanding operations.</p>
+      </div>
+      <div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/128/1143/1143972.png"
+          alt="Feature Image" />
+        <h3>User-Friendly Interface</h3>
+        <p> Our logistics management system features an intuitive and easy-to-navigate interface. Even users with
+          minimal technical expertise can manage and monitor their shipments efficiently, reducing training time and
+          enhancing productivity.</p>
+      </div>
+     
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <h3>Smart Cargo</h3>
+      <p>About Smart Cargo</p>
+      <p>Customer Service</p>
+      <p>Get a Quote</p>
+      <p>Developer Portal</p>
+    </div>
+    <div>
+      <h3>Get in touch with us today</h3>
+      <input type="email" placeholder="e.g smartcargo@email.com" />
+      <button>Submit</button>
+    </div>
+  </footer>
+
+  <script>
+    // Function to display tracking details
+    function displayTrackingDetails(data) {
+      const trackingDetailsDiv = document.getElementById("tracking-details");
+
+      // Clear any existing content
+      trackingDetailsDiv.innerHTML = "";
+
+      // Check if required keys exist
+      if (data.status && data.current_location && data.eta) {
+        const status = document.createElement("p");
+        status.textContent = `Status: ${data.status}`;
+
+        const location = document.createElement("p");
+        location.textContent = `Current Location: ${data.current_location}`;
+
+        const eta = document.createElement("p");
+        eta.textContent = `Estimated Time of Arrival: ${data.eta}`;
+
+        trackingDetailsDiv.appendChild(status);
+        trackingDetailsDiv.appendChild(location);
+        trackingDetailsDiv.appendChild(eta);
+      } else {
+        const error = document.createElement("p");
+        error.textContent = "No tracking details found.";
+        trackingDetailsDiv.appendChild(error);
+      }
+    }
+  </script>
+</body>
+
+</html>

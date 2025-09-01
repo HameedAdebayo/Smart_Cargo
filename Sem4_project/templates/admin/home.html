@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/home.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <body>
+    <div class="dashboard">
+      <div class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('admin_page') }}"
+          ><div class="lay"><i class="bi bi-house-fill"></i></div
+        ></a>
+        <a href="{{ url_for('admin_view_users') }}"
+          ><div class="lay"><i class="bi bi-person-fill"></i></div
+        ></a>
+        <a href="{{ url_for('admin_view_notifications') }}"
+          ><div <i class="bi bi-file-earmark-medical-fill"></i></div
+        ></a>
+        <a href="{{ url_for('admin_view_settings') }}"
+          ><div class="lay"><i class="bi bi-car-front-fill"></i></div>
+        </a>
+        </nav>
+      </div>
+      <div class="main">
+        <div class="header">
+          <h1>Welcome, Marvin</h1>
+          <div class="header-actions">
+            <input type="text" placeholder="Search" class="search-bar" />
+            <button class="date-btn" style="cursor: text">Dec 07</button>
+            <button class="add-drone-btn">+ Add Drone</button>
+          </div>
+        </div>
+        <div class="content">
+          <div class="left-content">
+            <div class="stats">
+              <div class="stat-box">
+                <div class="inside">
+                  <div class="flat">
+                    <h3>Total Deliveries:</h3>
+                    <div class="round">
+                      <p class="bi bi-geo-alt"></p>
+                    </div>
+                  </div>
+                  <div class="text">
+                    <p>Today: 25</p>
+                  </div>
+                  <div class="text">
+                    <p>This Month: 450</p>
+                  </div>
+                </div>
+              </div>
+              <div class="stat-box">
+                <div class="inside">
+                  <div class="flat">
+                    <h3>Drones:</h3>
+                    <div class="round">
+                      <p class="bi bi-send-fill"></p>
+                    </div>
+                  </div>
+                  <div class="text">
+                    <p>Active Row: 15</p>
+                  </div>
+                  <div class="text">
+                    <p>Pending Deliveries: 8</p>
+                  </div>
+                </div>
+              </div>
+              <div class="stat-box">
+                <div class="inside">
+                  <div class="flat">
+                    <h3>Deliveries:</h3>
+                    <div class="box">
+                      <a href="{{ url_for('admin_view_users') }}"
+                        ><p style="color: rgb(128, 128, 128, 0.5)">
+                          see all
+                        </p></a
+                      >
+                    </div>
+                  </div>
+                  <div class="text">
+                    <p>Electronics</p>
+                  </div>
+                  <div class="text">
+                    <p>Medicine</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <h2>Deliveries Overview</h2>
+              <div class="chart">{{ deliveries_chart|safe }}</div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="map-container">
+              <h3>Real-time Map</h3>
+              <div class="image">
+                <img
+                  src="{{ url_for('static', filename='images/map.jpg') }}"
+                  alt="Map"
+                />
+              </div>
+            </div>
+            <div class="drone-status">
+              <h3>Drone Status</h3>
+              <div class="drone">
+                <div class="topP">
+                  <p>ID: DD01</p>
+                  <p class="bi bi-three-dots"></p>
+                </div>
+                <div class="tin">
+                  <p class="bi bi-battery-full"> Battery: 85%</p>
+                  <p class="bi bi-reception-4"> Signal: Strong</p>
+                </div>
+              </div>
+              <div class="drone">
+                <div class="topP">
+                  <p>ID: DD02</p>
+                  <p class="bi bi-three-dots"></p>
+                </div>
+                <div class="tin">
+                  <p class="bi bi-battery-full"> Battery: 70%</p>
+                  <p class="bi bi-reception-3"> Signal: Moderate</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

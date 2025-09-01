@@ -1,0 +1,134 @@
+/* General Reset */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #1E1E2D;
+    color: #F4F4F4;
+    width: 1416px;
+    height: 670px;
+    overflow: hidden;
+}
+.whole{
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+.down{
+    height: 100%;
+    width: 100%;
+}
+
+.sidebar {
+    width: 4.3%;
+    height: 100%;
+    background-color: #313154;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    position: relative;
+}
+.sidebar::after{
+    position: absolute;
+    content: ' ';
+    height: 85.8%;
+    width: .8px;
+    left: 560%;
+    top: 11.4%;
+    background-color: grey;
+}
+
+.sidebar-nav{
+    display: flex;
+    height: 40%;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    top: 30%;
+    left: 30%;
+}
+
+.sidebar i {
+    font-size: 24px;
+    color: #fff;
+    margin: 20px 0;
+    cursor: pointer;
+} 
+
+.lay:hover{
+    border-radius: 15px;
+    width: 30px;
+    height: 30px;
+    color: rgba(128, 128, 128, 0.7);
+    margin-left: -5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Layout */
+.settings-container {
+    display: flex;
+    height: 88%;
+    width: 100%;
+}
+
+/* Sidebar */
+.sidebare {
+    width: 20%;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+.header h1{
+    margin-left: 20px;
+}
+.sidebare ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 231px;
+}
+a{
+    color: white;
+    text-decoration: none;
+}
+
+.sidebare li {
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.sidebare li.active, .sidebare li:hover {
+    background-color: #26233A;
+}
+
+.icon {
+    font-size: 1.2em;
+}
+
+/* Main Settings Content */
+.settings-main {
+    flex: 1;
+    padding: 30px;
+    position: relative;
+}
+.settings-main::after{
+    position: absolute;
+    content: ' ';
+    height: .8px;
+    width: 125%;
+    top: 0%;
+    right: 0%;
+    background-color: grey;
+}
+
+.settings-main h1 {
+    font-size: 1.8em;
+    margin-top: -10px;
+}

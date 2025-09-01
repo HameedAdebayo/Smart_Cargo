@@ -1,0 +1,24 @@
+[
+    {
+        "user_id": "fee6dcc8-ce7f-11ef-b367-ccd9ac1c0538",
+        "first_name": "Admin",
+        "last_name": "Ade",
+        "user_name": "AdeAdmin",
+        "email": "admin@gmail.com",
+        "phone": "0909876542",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Thu Jan  9 12:51:00 2025",
+        "shipments_id": []
+    },
+    {
+        "user_id": "ff888113-6b2a-11f0-8d65-e070ea3c017c",
+        "first_name": "Hameed",
+        "last_name": "Adebayo",
+        "user_name": "HameedB",
+        "email": "adebayoabdulhameed2@gmail.com",
+        "phone": "08138345442",
+        "password": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+        "current_data_time": "Sun Jul 27 21:48:06 2025",
+        "shipments_id": []
+    }
+]

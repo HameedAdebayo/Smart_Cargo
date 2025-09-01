@@ -1,0 +1,139 @@
+[
+    {
+        "driver_id": "e476768e-cb4d-11ef-add6-ccd9ac1c0538",
+        "first_name": "Cisco",
+        "last_name": "Ramon",
+        "user_name": "CiscoR",
+        "email": "Vibe@gmail.com",
+        "phone": "08028834967",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 11:14:47 2025",
+        "vehicle_id": "vehicle_id",
+        "vehicle_plates": "PLE-123",
+        "vehicle_name_model": "Camry LE",
+        "status": "Active",
+        "stats": {
+            "pending_deliveries": 1,
+            "deliveries_completed": 0,
+            "average_delivery_time": 4,
+            "average_rating": 4.5
+        },
+        "deliveries": [
+            "bb88e9b7-9943-4341-a057-25cda0821a8d",
+            "42a3286e-4ae3-4c64-b6b6-9f6968dc82d5",
+            "a6151085-858d-4118-8a37-2ff25154a3ba"
+        ]
+    },
+    {
+        "driver_id": "b72d529c-cb4d-11ef-83f1-ccd9ac1c0538",
+        "first_name": "Barry",
+        "last_name": "Allen",
+        "user_name": "BarryA",
+        "email": "flash@gmail.com",
+        "phone": "08028834967",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Sun Jan  5 11:13:31 2025",
+        "vehicle_id": "vehicle_id",
+        "vehicle_plates": "Ak19300",
+        "vehicle_name_model": "Lexus RX350",
+        "status": "Active",
+        "stats": {
+            "pending_deliveries": 1,
+            "deliveries_completed": 0,
+            "average_delivery_time": 4,
+            "average_rating": 4.5
+        },
+        "deliveries": [
+            "42a3286e-4ae3-4c64-b6b6-9f6968dc82d5",
+            "a6151085-858d-4118-8a37-2ff25154a3ba",
+            "219607fe-cd5a-4af7-8583-68ea977347cb",
+            "b7472062-3081-4c2d-a93f-1b41507f9e36",
+            "f5de6de0-658d-4583-872b-dde526fb1952",
+            "8e7be265-7d86-434e-85d2-edc86a02af55"
+        ]
+    },
+    {
+        "driver_id": "edaffce6-ce06-11ef-93b1-ccd9ac1c0538",
+        "first_name": "Alex",
+        "last_name": "Ekubo",
+        "user_name": "AlexE",
+        "email": "AlexE@gmail.com",
+        "phone": "09023456789",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Wed Jan  8 22:24:22 2025",
+        "vehicle_id": "Vehicle 1234t",
+        "vehicle_plates": "plates123",
+        "vehicle_name_model": "Danfo",
+        "status": "Active",
+        "stats": {
+            "pending_deliveries": 0,
+            "deliveries_completed": 0,
+            "average_delivery_time": 0,
+            "average_rating": 4.5
+        },
+        "deliveries": []
+    },
+    {
+        "driver_id": "3ac05738-ce07-11ef-af5f-ccd9ac1c0538",
+        "first_name": "Bassy",
+        "last_name": "Dan",
+        "user_name": "BigD",
+        "email": "Biggie@gmail.com",
+        "phone": "1234567890",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Wed Jan  8 22:26:31 2025",
+        "vehicle_id": "Vehicle",
+        "vehicle_plates": "plates1234",
+        "vehicle_name_model": "korope",
+        "status": "Active",
+        "stats": {
+            "pending_deliveries": 0,
+            "deliveries_completed": 0,
+            "average_delivery_time": 0,
+            "average_rating": 4.5
+        },
+        "deliveries": []
+    },
+    {
+        "driver_id": "89dbeffd-ce07-11ef-8402-ccd9ac1c0538",
+        "first_name": "Tony",
+        "last_name": "John",
+        "user_name": "TonyJ",
+        "email": "Tony@gmail.com",
+        "phone": "09012345678",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Wed Jan  8 22:28:44 2025",
+        "vehicle_id": "Vehicle 1245",
+        "vehicle_plates": "Plates1234",
+        "vehicle_name_model": "tundra",
+        "status": "Active",
+        "stats": {
+            "pending_deliveries": 0,
+            "deliveries_completed": 0,
+            "average_delivery_time": 0,
+            "average_rating": 4.5
+        },
+        "deliveries": []
+    },
+    {
+        "driver_id": "0fc92c93-ce08-11ef-8450-ccd9ac1c0538",
+        "first_name": "Athena",
+        "last_name": "Pendragon",
+        "user_name": "Athens",
+        "email": "Athens@gmail.com",
+        "phone": "09012345678",
+        "password": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "current_data_time": "Wed Jan  8 22:32:29 2025",
+        "vehicle_id": "Vehicle 1245",
+        "vehicle_plates": "Plates1234",
+        "vehicle_name_model": "tundra",
+        "status": "Active",
+        "stats": {
+            "pending_deliveries": 0,
+            "deliveries_completed": 0,
+            "average_delivery_time": 0,
+            "average_rating": 4.5
+        },
+        "deliveries": []
+    }
+]
